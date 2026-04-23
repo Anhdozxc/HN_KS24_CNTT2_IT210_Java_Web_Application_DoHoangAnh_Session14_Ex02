@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bài tập 2 - Hủy đơn hoàn kho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container py-4">
+    <h3 class="mb-3">Danh sách đơn hàng</h3>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>ID Đơn</th>
+            <th>ID Sản phẩm</th>
+            <th>Tên sản phẩm</th>
+            <th>Số lượng đơn</th>
+            <th>Trạng thái đơn</th>
+            <th>Tồn kho hiện tại</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.productId}"></td>
+            <td th:text="${productMap[order.productId] != null ? productMap[order.productId].name : 'Không tìm thấy'}"></td>
+            <td th:text="${order.quantity}"></td>
+            <td th:text="${order.status}"></td>
+            <td th:text="${productMap[order.productId] != null ? productMap[order.productId].stock : '-'}"></td>
+            <td>
+                <form method="post" th:action="@{/orders/cancel}">
+                    <input type="hidden" name="orderId" th:value="${order.id}">
+                    <button class="btn btn-sm btn-danger"
+                            type="submit"
+                            th:disabled="${order.status == 'CANCELLED'}">
+                        Hủy đơn
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+
